@@ -16,8 +16,8 @@ click through every page without connecting anything. No production systems were
 ## Quick start
 
 ```powershell
-git clone <this repository>
-cd <its folder>
+git clone https://github.com/danolsrod79/shiny-doodle-savesome-tokens
+cd shiny-doodle-savesome-tokens
 .\Setup.ps1 -Start
 ```
 
@@ -149,6 +149,11 @@ After changing the extension, run `.\Sync-ToVSCode.ps1`, then in `vscode`:
   problems there; use this repository's issues.
 - Known gaps: the terminal background stays opaque under the see-through window, and the publisher strings in
   the Windows installer files are not patched (they matter only if someone builds an installer).
+
+## Contact
+
+Questions, ideas or just want to say it works on your machine too? Write to <dantrygve@gmail.com>, or open an
+issue in this repository.
 
 ## Licence
 
