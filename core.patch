@@ -1,0 +1,415 @@
+diff --git a/build/gulpfile.extensions.ts b/build/gulpfile.extensions.ts
+index edcd14b7..5d3d08c3 100644
+--- a/build/gulpfile.extensions.ts
++++ b/build/gulpfile.extensions.ts
+@@ -48,6 +48,7 @@ const compilations = [
+ 	'extensions/css-language-features/server/tsconfig.json',
+ 	'extensions/debug-auto-launch/tsconfig.json',
+ 	'extensions/debug-server-ready/tsconfig.json',
++	'extensions/devdesk/tsconfig.json',
+ 	'extensions/emmet/tsconfig.json',
+ 	'extensions/extension-editing/tsconfig.json',
+ 	'extensions/git/tsconfig.json',
+diff --git a/product.json b/product.json
+index dfa7a76a..4a2eece2 100644
+--- a/product.json
++++ b/product.json
+@@ -1,10 +1,10 @@
+ {
+-	"nameShort": "Code - OSS",
+-	"nameLong": "Code - OSS",
+-	"applicationName": "code-oss",
+-	"dataFolderName": ".vscode-oss",
+-	"sharedDataFolderName": ".vscode-oss-shared",
+-	"win32MutexName": "vscodeoss",
++	"nameShort": "Ollys Desk",
++	"nameLong": "Ollys Desk",
++	"applicationName": "devdesk",
++	"dataFolderName": ".devdesk",
++	"sharedDataFolderName": ".devdesk-shared",
++	"win32MutexName": "devdesk",
+ 	"licenseName": "MIT",
+ 	"licenseUrl": "https://github.com/microsoft/vscode/blob/main/LICENSE.txt",
+ 	"serverLicenseUrl": "https://github.com/microsoft/vscode/blob/main/LICENSE.txt",
+@@ -14,17 +14,17 @@
+ 	"serverApplicationName": "code-server-oss",
+ 	"serverDataFolderName": ".vscode-server-oss",
+ 	"tunnelApplicationName": "code-tunnel-oss",
+-	"win32DirName": "Microsoft Code OSS",
+-	"win32NameVersion": "Microsoft Code OSS",
+-	"win32RegValueName": "CodeOSS",
+-	"win32x64AppId": "{{D77B7E06-80BA-4137-BCF4-654B95CCEBC5}",
+-	"win32arm64AppId": "{{D1ACE434-89C5-48D1-88D3-E2991DF85475}",
+-	"win32x64UserAppId": "{{CC6B787D-37A0-49E8-AE24-8559A032BE0C}",
+-	"win32arm64UserAppId": "{{3AEBF0C8-F733-4AD4-BADE-FDB816D53D7B}",
+-	"win32AppUserModelId": "Microsoft.CodeOSS",
+-	"win32ShellNameShort": "C&ode - OSS",
+-	"win32TunnelServiceMutex": "vscodeoss-tunnelservice",
+-	"win32TunnelMutex": "vscodeoss-tunnel",
++	"win32DirName": "Ollys Desk",
++	"win32NameVersion": "Ollys Desk",
++	"win32RegValueName": "DevDesk",
++	"win32x64AppId": "{{7B2E4C19-5A3D-4F86-9C1E-2D8A6F0B37E4}",
++	"win32arm64AppId": "{{A94F1D62-0E7B-4C35-8B2A-6F3D9E1C5A70}",
++	"win32x64UserAppId": "{{3C8D5E7A-1F42-4B96-A0D3-9E6B2C4F8157}",
++	"win32arm64UserAppId": "{{E1A6B3F8-7C29-4D50-B4E7-0A5C8D2F6B93}",
++	"win32AppUserModelId": "DevDesk.DevDesk",
++	"win32ShellNameShort": "&Ollys Desk",
++	"win32TunnelServiceMutex": "devdesk-tunnelservice",
++	"win32TunnelMutex": "devdesk-tunnel",
+ 	"darwinBundleIdentifier": "com.visualstudio.code.oss",
+ 	"darwinProfileUUID": "47827DD9-4734-49A0-AF80-7E19B11495CC",
+ 	"darwinProfilePayloadUUID": "CF808BE7-53F3-46C6-A7E2-7EDB98A5E959",
+@@ -34,7 +34,7 @@
+ 	"reportIssueUrl": "https://github.com/microsoft/vscode/issues/new",
+ 	"nodejsArtifactFeed": "",
+ 	"electronArtifactFeed": "",
+-	"urlProtocol": "code-oss",
++	"urlProtocol": "devdesk",
+ 	"agentsTelemetryAppName": "agents",
+ 	"webviewContentExternalBaseUrlTemplate": "https://{{uuid}}.vscode-cdn.net/insider/ef65ac1ba57f57f2a3961bfe94aa20481caca4c6/out/vs/workbench/contrib/webview/browser/pre/",
+ 	"builtInExtensions": [
+@@ -85,8 +85,176 @@
+ 				},
+ 				"publisherDisplayName": "Microsoft"
+ 			}
++		},
++		{
++			"name": "EditorConfig.EditorConfig",
++			"version": "0.18.2",
++			"sha256": "cbc0370ff204bc16d84a3ee6830536fc04355856fa0e895ab064e1a03cfcb84a",
++			"repo": "https://github.com/editorconfig/editorconfig-vscode",
++			"metadata": {
++				"id": "f60a60a6-95ba-42d4-b41c-3d24c1b89588",
++				"publisherId": {
++					"publisherId": "1ed869e4-8588-4af4-a51e-9c1c86b034b9",
++					"publisherName": "EditorConfig",
++					"displayName": "EditorConfig",
++					"flags": ""
++				},
++				"publisherDisplayName": "EditorConfig"
++			}
++		},
++		{
++			"name": "esbenp.prettier-vscode",
++			"version": "12.4.0",
++			"sha256": "fb730ea4306d09cdc0a3aaa9e9baae28058cc97a4fbfce8b056b377a0639a9fe",
++			"repo": "https://github.com/prettier/prettier-vscode",
++			"metadata": {
++				"id": "96fa4707-6983-4489-b7c5-d5ffdfdcce90",
++				"publisherId": {
++					"publisherId": "d16f4e39-2ffb-44e3-9c0d-79d873570e3a",
++					"publisherName": "esbenp",
++					"displayName": "Prettier",
++					"flags": ""
++				},
++				"publisherDisplayName": "Prettier"
++			}
++		},
++		{
++			"name": "dbaeumer.vscode-eslint",
++			"version": "3.0.34",
++			"sha256": "ca5334d46f6a39079e751ef4601bfc9f86bc3a46483e87291ec609239d161308",
++			"repo": "https://github.com/microsoft/vscode-eslint",
++			"metadata": {
++				"id": "583b2b34-2c1e-4634-8c0b-0b82e283ea3a",
++				"publisherId": {
++					"publisherId": "29859a75-d81b-4f0e-8578-2c80ecee6f99",
++					"publisherName": "dbaeumer",
++					"displayName": "dbaeumer",
++					"flags": ""
++				},
++				"publisherDisplayName": "dbaeumer"
++			}
++		},
++		{
++			"name": "redhat.vscode-yaml",
++			"version": "2.0.0",
++			"sha256": "4bba62ccda962b720dcb0829e85cf4109c94e86653dcd39fd7500c3687ad8c60",
++			"repo": "https://github.com/redhat-developer/vscode-yaml",
++			"metadata": {
++				"id": "2061917f-f76a-458a-8da9-f162de22b97e",
++				"publisherId": {
++					"publisherId": "1deab481-4801-4170-8a64-801999f5ee73",
++					"publisherName": "redhat",
++					"displayName": "Red Hat",
++					"flags": ""
++				},
++				"publisherDisplayName": "Red Hat"
++			}
++		},
++		{
++			"name": "DavidAnson.vscode-markdownlint",
++			"version": "0.63.1",
++			"sha256": "a3cfccc3714febf06b895eb70af301a8eb64ac5b14029e7527eb025558156967",
++			"repo": "https://github.com/DavidAnson/vscode-markdownlint",
++			"metadata": {
++				"id": "daf8b44d-8aae-4da2-80c5-1f770219f643",
++				"publisherId": {
++					"publisherId": "2e4d1cda-6ef0-4e42-a352-ab540afe8ff0",
++					"publisherName": "DavidAnson",
++					"displayName": "DavidAnson",
++					"flags": ""
++				},
++				"publisherDisplayName": "DavidAnson"
++			}
++		},
++		{
++			"name": "mechatroner.rainbow-csv",
++			"version": "3.24.1",
++			"sha256": "0ecb7da3fb2a54517cd41fce8e858d6276ea8523bed6fbfd64d5ed281bd7514a",
++			"repo": "https://github.com/mechatroner/vscode_rainbow_csv",
++			"metadata": {
++				"id": "3792588c-3d35-442d-91ea-fe6a755e8155",
++				"publisherId": {
++					"publisherId": "0d5438b6-325a-4f88-aa28-6192aa2cf2a6",
++					"publisherName": "mechatroner",
++					"displayName": "mechatroner",
++					"flags": ""
++				},
++				"publisherDisplayName": "mechatroner"
++			}
++		},
++		{
++			"name": "humao.rest-client",
++			"version": "0.25.0",
++			"sha256": "00cb3d6c441687b352e8747a95bf46e98c42107a7bf58a2df06c7e55ed2d8fbd",
++			"repo": "https://github.com/Huachao/vscode-restclient",
++			"metadata": {
++				"id": "dda49fd5-1f3b-4d25-bf61-4fc41905ede5",
++				"publisherId": {
++					"publisherId": "aa260071-fe15-4a92-8990-7b8753d9cbc7",
++					"publisherName": "humao",
++					"displayName": "humao",
++					"flags": ""
++				},
++				"publisherDisplayName": "humao"
++			}
++		},
++		{
++			"name": "samuelcolvin.jinjahtml",
++			"version": "0.21.0",
++			"sha256": "95783cb21336d858b4d12da6f45055df26372959c34d0e8818582908c9eccc1d",
++			"repo": "https://github.com/samuelcolvin/jinjahtml-vscode",
++			"metadata": {
++				"id": "8b477a76-974c-403d-a454-58028c1709d1",
++				"publisherId": {
++					"publisherId": "d7c2b9b7-2569-4058-af25-ddbb0905ca89",
++					"publisherName": "samuelcolvin",
++					"displayName": "samuelcolvin",
++					"flags": ""
++				},
++				"publisherDisplayName": "samuelcolvin"
++			}
++		},
++		{
++			"name": "bradlc.vscode-tailwindcss",
++			"version": "0.16.0",
++			"sha256": "3fd7ceb8b20a88d1df01c3c95f240e7b3db14fd66b8f003c1d686790608d1942",
++			"repo": "https://github.com/tailwindlabs/tailwindcss-intellisense",
++			"metadata": {
++				"id": "4db62a7c-7d70-419c-96d2-6c3a4dc77ea5",
++				"publisherId": {
++					"publisherId": "84722833-669b-4c7d-920e-b60e43fae19a",
++					"publisherName": "bradlc",
++					"displayName": "bradlc",
++					"flags": ""
++				},
++				"publisherDisplayName": "bradlc"
++			}
++		},
++		{
++			"name": "vitest.explorer",
++			"version": "1.52.2",
++			"sha256": "fcae41a6f584b7b0b19b84e52235082f8af12acfe8589930687161733003d331",
++			"repo": "https://github.com/vitest-dev/vscode",
++			"metadata": {
++				"id": "ab3534a7-eaae-4f75-9735-62bfd758b220",
++				"publisherId": {
++					"publisherId": "b2d5dee9-71a4-4649-b9ca-610bade91331",
++					"publisherName": "vitest",
++					"displayName": "vitest",
++					"flags": ""
++				},
++				"publisherDisplayName": "vitest"
++			}
+ 		}
+ 	],
++	"extensionsGallery": {
++		"serviceUrl": "https://open-vsx.org/vscode/gallery",
++		"itemUrl": "https://open-vsx.org/vscode/item",
++		"resourceUrlTemplate": "https://open-vsx.org/vscode/unpkg/{publisher}/{name}/{version}/{path}",
++		"extensionUrlTemplate": "https://open-vsx.org/vscode/gallery/{publisher}/{name}/latest",
++		"controlUrl": "",
++		"nlsBaseUrl": ""
++	},
+ 	"defaultChatAgent": {
+ 		"extensionId": "GitHub.copilot",
+ 		"chatExtensionId": "GitHub.copilot-chat",
+diff --git a/src/vs/platform/actions/common/actions.ts b/src/vs/platform/actions/common/actions.ts
+index 133cfa92..90eda353 100644
+--- a/src/vs/platform/actions/common/actions.ts
++++ b/src/vs/platform/actions/common/actions.ts
+@@ -171,6 +171,7 @@ export class MenuId {
+ 	static readonly MenubarTerminalSuggestStatusMenu = new MenuId('MenubarTerminalSuggestStatusMenu');
+ 	static readonly MenubarViewMenu = new MenuId('MenubarViewMenu');
+ 	static readonly MenubarHomeMenu = new MenuId('MenubarHomeMenu');
++	static readonly MenubarDevDeskMenu = new MenuId('MenubarDevDeskMenu');
+ 	static readonly OpenEditorsContext = new MenuId('OpenEditorsContext');
+ 	static readonly OpenEditorsContextShare = new MenuId('OpenEditorsContextShare');
+ 	static readonly ProblemsPanelContext = new MenuId('ProblemsPanelContext');
+diff --git a/src/vs/platform/menubar/electron-main/menubar.ts b/src/vs/platform/menubar/electron-main/menubar.ts
+index 3ed674b7..e9c4e778 100644
+--- a/src/vs/platform/menubar/electron-main/menubar.ts
++++ b/src/vs/platform/menubar/electron-main/menubar.ts
+@@ -356,6 +356,14 @@ export class Menubar extends Disposable {
+ 			menubar.append(terminalMenuItem);
+ 		}
+ 
++		// Ollys Desk
++		if (this.shouldDrawMenu('DevDesk')) {
++			const devDeskMenu = new Menu();
++			const devDeskMenuItem = new MenuItem({ label: this.mnemonicLabel(nls.localize({ key: 'mDevDesk', comment: ['&& denotes a mnemonic'] }, "&&Ollys Desk")), submenu: devDeskMenu });
++			this.setMenuById(devDeskMenu, 'DevDesk');
++			menubar.append(devDeskMenuItem);
++		}
++
+ 		// Mac: Window
+ 		let macWindowMenuItem: MenuItem | undefined;
+ 		if (this.shouldDrawMenu('Window')) {
+diff --git a/src/vs/platform/theme/electron-main/themeMainServiceImpl.ts b/src/vs/platform/theme/electron-main/themeMainServiceImpl.ts
+index 1c053e60..feaf73bc 100644
+--- a/src/vs/platform/theme/electron-main/themeMainServiceImpl.ts
++++ b/src/vs/platform/theme/electron-main/themeMainServiceImpl.ts
+@@ -326,6 +326,10 @@ export class ThemeMainService extends Disposable implements IThemeMainService {
+ 	}
+ 
+ 	private updateBackgroundColor(windowId: number, splash: IPartsSplash): void {
++		if (isWindows) {
++			return; // Ollys Desk: an opaque window background would cover the blurred window material
++		}
++
+ 		for (const window of getAllWindowsExcludingOffscreen()) {
+ 			if (window.id === windowId) {
+ 				window.setBackgroundColor(splash.colorInfo.background);
+diff --git a/src/vs/platform/windows/electron-main/windows.ts b/src/vs/platform/windows/electron-main/windows.ts
+index cd0d6970..2ec59078 100644
+--- a/src/vs/platform/windows/electron-main/windows.ts
++++ b/src/vs/platform/windows/electron-main/windows.ts
+@@ -217,6 +217,11 @@ export function defaultBrowserWindowOptions(accessor: ServicesAccessor, windowSt
+ 	};
+ 
+ 	if (isWindows) {
++		// Ollys Desk: a blurred material behind the window. It only shows where the workbench
++		// paints see-through backgrounds, which follows the `devdesk.window.opacity` setting.
++		options.backgroundMaterial = 'acrylic';
++		options.backgroundColor = '#00000000';
++
+ 		let borderSetting = windowSettings?.border || 'default';
+ 		if (borderSetting === 'system') {
+ 			borderSetting = 'default';
+diff --git a/src/vs/workbench/browser/parts/titlebar/menubar.contribution.ts b/src/vs/workbench/browser/parts/titlebar/menubar.contribution.ts
+index 4794c30c..97101f43 100644
+--- a/src/vs/workbench/browser/parts/titlebar/menubar.contribution.ts
++++ b/src/vs/workbench/browser/parts/titlebar/menubar.contribution.ts
+@@ -67,6 +67,16 @@ MenuRegistry.appendMenuItem(MenuId.MenubarMainMenu, {
+ 	order: 7
+ });
+ 
++MenuRegistry.appendMenuItem(MenuId.MenubarMainMenu, {
++	submenu: MenuId.MenubarDevDeskMenu,
++	title: {
++		value: 'Ollys Desk',
++		original: 'DevDesk',
++		mnemonicTitle: localize({ key: 'mDevDesk', comment: ['&& denotes a mnemonic'] }, "&&Ollys Desk")
++	},
++	order: 7.5
++});
++
+ MenuRegistry.appendMenuItem(MenuId.MenubarMainMenu, {
+ 	submenu: MenuId.MenubarHelpMenu,
+ 	title: {
+diff --git a/src/vs/workbench/browser/parts/titlebar/menubarControl.ts b/src/vs/workbench/browser/parts/titlebar/menubarControl.ts
+index a9bd9038..e4e8fd01 100644
+--- a/src/vs/workbench/browser/parts/titlebar/menubarControl.ts
++++ b/src/vs/workbench/browser/parts/titlebar/menubarControl.ts
+@@ -92,7 +92,9 @@ export abstract class MenubarControl extends Disposable {
+ 
+ 		super();
+ 
+-		this.mainMenu = this._register(this.menuService.createMenu(MenuId.MenubarMainMenu, this.contextKeyService));
++		// Ollys Desk: top-level menus that are filled by extensions start out empty and are hidden,
++		// so the main menu must also fire when a submenu's content changes.
++		this.mainMenu = this._register(this.menuService.createMenu(MenuId.MenubarMainMenu, this.contextKeyService, { emitEventsForSubmenuChanges: true }));
+ 		this.mainMenuDisposables = this._register(new DisposableStore());
+ 
+ 		this.setupMainMenu();
+diff --git a/src/vs/workbench/browser/workbench.contribution.ts b/src/vs/workbench/browser/workbench.contribution.ts
+index f78348e2..a02c505b 100644
+--- a/src/vs/workbench/browser/workbench.contribution.ts
++++ b/src/vs/workbench/browser/workbench.contribution.ts
+@@ -639,7 +639,7 @@ const registry = Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Con
+ 			'workbench.secondarySideBar.defaultVisibility': {
+ 				'type': 'string',
+ 				'enum': ['hidden', 'visibleInWorkspace', 'visible', 'maximizedInWorkspace', 'maximized'],
+-				'default': 'visibleInWorkspace',
++				'default': 'hidden', // Ollys Desk: Copilot chat is off, so the secondary side bar would open empty
+ 				'description': localize('secondarySideBarDefaultVisibility', "Controls the default visibility of the secondary side bar in workspaces or empty windows that are opened for the first time. Can be overridden by the agent sessions startup editor setting."),
+ 				'enumDescriptions': [
+ 					localize('workbench.secondarySideBar.defaultVisibility.hidden', "The secondary side bar is hidden by default."),
+diff --git a/src/vs/workbench/contrib/chat/browser/chat.shared.contribution.ts b/src/vs/workbench/contrib/chat/browser/chat.shared.contribution.ts
+index cb7cc4b0..845595c3 100644
+--- a/src/vs/workbench/contrib/chat/browser/chat.shared.contribution.ts
++++ b/src/vs/workbench/contrib/chat/browser/chat.shared.contribution.ts
+@@ -2436,7 +2436,7 @@ configurationRegistry.registerConfiguration({
+ 		[ChatAIDisabledSettingId]: {
+ 			type: 'boolean',
+ 			description: nls.localize('chat.disableAIFeatures', "Disable and hide built-in AI features provided by GitHub Copilot, including chat and inline suggestions."),
+-			default: false,
++			default: true, // Ollys Desk: Copilot chat is hidden unless the user turns it back on
+ 			scope: ConfigurationScope.WINDOW,
+ 		},
+ 		[ChatConfiguration.CopilotCliCommandEnabled]: {
+diff --git a/src/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.contribution.ts b/src/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.contribution.ts
+index ca1f6061..812874d6 100644
+--- a/src/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.contribution.ts
++++ b/src/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.contribution.ts
+@@ -307,7 +307,7 @@ configurationRegistry.registerConfiguration({
+ 				localize({ comment: ['This is the description for a setting. Values surrounded by single quotes are not to be translated.'], key: 'workbench.startupEditor.welcomePageInEmptyWorkbench' }, "Open the Welcome page when opening an empty workbench."),
+ 				localize({ comment: ['This is the description for a setting. Values surrounded by single quotes are not to be translated.'], key: 'workbench.startupEditor.terminal' }, "Open a new terminal in the editor area."),
+ 			],
+-			'default': 'welcomePage',
++			'default': 'none', // Ollys Desk: its own start page opens at launch instead of the Welcome page
+ 			'description': localize('workbench.startupEditor', "Controls which editor is shown at startup, if none are restored from the previous session."),
+ 			'experiment': { mode: 'auto' },
+ 			agentsWindow: { default: 'none', readOnly: true },
+diff --git a/src/vs/workbench/services/actions/common/menusExtensionPoint.ts b/src/vs/workbench/services/actions/common/menusExtensionPoint.ts
+index 6f4a1022..70a9f7a8 100644
+--- a/src/vs/workbench/services/actions/common/menusExtensionPoint.ts
++++ b/src/vs/workbench/services/actions/common/menusExtensionPoint.ts
+@@ -138,6 +138,11 @@ const apiMenus: IAPIMenu[] = [
+ 		proposed: 'contribMenuBarHome',
+ 		supportsSubmenus: false
+ 	},
++	{
++		key: 'menuBar/devdesk',
++		id: MenuId.MenubarDevDeskMenu,
++		description: localize('menus.devdesk', "The top level Ollys Desk menu")
++	},
+ 	{
+ 		key: 'menuBar/edit/copy',
+ 		id: MenuId.MenubarCopy,
+diff --git a/src/vs/workbench/workbench.desktop.main.ts b/src/vs/workbench/workbench.desktop.main.ts
+index 5d0fea71..b3811c9f 100644
+--- a/src/vs/workbench/workbench.desktop.main.ts
++++ b/src/vs/workbench/workbench.desktop.main.ts
+@@ -186,6 +186,9 @@ import './contrib/canvases/electron-browser/editorCanvases.contribution.js';
+ // Splash
+ import './contrib/splash/electron-browser/splash.contribution.js';
+ 
++// Ollys Desk
++import './contrib/devdesk/electron-browser/devdesk.contribution.js';
++
+ // Local History
+ import './contrib/localHistory/electron-browser/localHistory.contribution.js';
+ 

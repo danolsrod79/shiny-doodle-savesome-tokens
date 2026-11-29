@@ -1,0 +1,68 @@
+{
+	"packs": [
+		{
+			"name": "Python",
+			"extensions": [
+				{ "id": "ms-python.python", "version": "2026.10.0" },
+				{ "id": "ms-python.debugpy", "version": "2026.6.0" },
+				{ "id": "ms-python.vscode-python-envs", "version": "1.44.0" },
+				{ "id": "charliermarsh.ruff", "version": "2026.98.0" }
+			]
+		},
+		{
+			"name": "Jupyter",
+			"extensions": [
+				{ "id": "ms-toolsai.jupyter-keymap", "version": "1.1.2" },
+				{ "id": "ms-toolsai.jupyter-renderers", "version": "1.3.0" },
+				{ "id": "ms-toolsai.vscode-jupyter-cell-tags", "version": "0.1.9" },
+				{ "id": "ms-toolsai.vscode-jupyter-slideshow", "version": "0.1.6" },
+				{ "id": "ms-toolsai.jupyter", "version": "2025.9.1" }
+			]
+		},
+		{
+			"name": ".NET",
+			"extensions": [
+				{ "id": "ms-dotnettools.vscode-dotnet-runtime", "version": "3.2.0" }
+			]
+		},
+		{
+			"name": "Azure",
+			"extensions": [
+				{ "id": "ms-azuretools.vscode-azureresourcegroups", "version": "0.13.3" },
+				{ "id": "ms-azuretools.vscode-azurefunctions", "version": "1.23.0" },
+				{ "id": "ms-azuretools.vscode-containers", "version": "2.4.5" },
+				{ "id": "ms-vscode.azurecli", "version": "0.6.0" }
+			]
+		},
+		{
+			"name": "Google Cloud",
+			"note": "Needs Jupyter, which is installed with it. Under Google's own licence terms.",
+			"extensions": [
+				{ "id": "googlecloudtools.datacloud", "version": "1.3.0" }
+			]
+		},
+		{
+			"name": "Data",
+			"extensions": [
+				{ "id": "ms-mssql.mssql", "version": "1.48.0" },
+				{ "id": "minodisk.bigquery-runner", "version": "1.22.0" },
+				{ "id": "altimateai.vscode-altimate-mcp-server", "version": "0.17.0" },
+				{ "id": "innoverio.vscode-dbt-power-user", "version": "0.71.0" }
+			]
+		},
+		{
+			"name": "General",
+			"extensions": [
+				{ "id": "eamodio.gitlens", "version": "19.7.0" },
+				{ "id": "ms-vscode.powershell", "version": "2025.4.0" }
+			]
+		}
+	],
+	"recommended": [
+		{ "id": "anthropic.claude-code", "label": "Claude Code", "note": "Anthropic's terms apply" },
+		{ "id": "google.geminicodeassist", "label": "Gemini Code Assist", "note": "Google's terms apply" },
+		{ "id": "googlecloudtools.cloudcode", "label": "Google Cloud Code", "note": "also installs Gemini Code Assist" },
+		{ "id": "detachhead.basedpyright", "label": "BasedPyright", "note": "open alternative to Pylance" },
+		{ "id": "muhammad-sammy.csharp", "label": "C# (open build)", "note": "open alternative to Microsoft's C# extension" }
+	]
+}

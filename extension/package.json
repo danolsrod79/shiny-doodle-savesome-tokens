@@ -1,0 +1,324 @@
+{
+  "name": "devdesk",
+  "displayName": "Ollys Desk",
+  "description": "Developer admin desk: day planning, terminals, git overview, plan board, work and tools.",
+  "version": "0.2.0",
+  "publisher": "vscode",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "main": "./out/extension",
+  "categories": [
+    "Other"
+  ],
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onWebviewPanel:devdesk.startPage",
+    "onWebviewPanel:devdesk.area.today",
+    "onWebviewPanel:devdesk.area.git",
+    "onWebviewPanel:devdesk.area.plan",
+    "onWebviewPanel:devdesk.area.work",
+    "onWebviewPanel:devdesk.area.tools"
+  ],
+  "capabilities": {
+    "virtualWorkspaces": false,
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      { "command": "devdesk.showStartPage", "title": "Start Page", "category": "Ollys Desk" },
+      { "command": "devdesk.tab.overview", "title": "Today Overview", "category": "Ollys Desk" },
+      { "command": "devdesk.tab.today", "title": "Meetings and Plan", "category": "Ollys Desk" },
+      { "command": "devdesk.tab.list", "title": "List", "category": "Ollys Desk" },
+      { "command": "devdesk.tab.work", "title": "Work", "category": "Ollys Desk" },
+      { "command": "devdesk.tab.gitOverview", "title": "Git Overview", "category": "Ollys Desk" },
+      { "command": "devdesk.tab.remote", "title": "Remotes (GitHub and Azure DevOps)", "category": "Ollys Desk" },
+      { "command": "devdesk.tab.git", "title": "Git Repository", "category": "Ollys Desk" },
+      { "command": "devdesk.tab.web", "title": "Web", "category": "Ollys Desk" },
+      { "command": "devdesk.tab.agents", "title": "Agents and Tokens", "category": "Ollys Desk" },
+      { "command": "devdesk.tab.journal", "title": "Journal", "category": "Ollys Desk" },
+      { "command": "devdesk.tab.notes", "title": "Notes", "category": "Ollys Desk" },
+      { "command": "devdesk.tab.board", "title": "Plan Board", "category": "Ollys Desk" },
+      { "command": "devdesk.tab.ideas", "title": "Ideas", "category": "Ollys Desk" },
+      { "command": "devdesk.tab.docs", "title": "Docs", "category": "Ollys Desk" },
+      { "command": "devdesk.tab.focus", "title": "Focus and Time", "category": "Ollys Desk" },
+      { "command": "devdesk.tab.services", "title": "Services and Ports", "category": "Ollys Desk" },
+      { "command": "devdesk.tab.standup", "title": "Standup", "category": "Ollys Desk" },
+      { "command": "devdesk.skill.planDay", "title": "Plan Day", "category": "Ollys Desk" },
+      { "command": "devdesk.skill.wrapUp", "title": "Wrap Up", "category": "Ollys Desk" },
+      { "command": "devdesk.skill.prQueue", "title": "PR Queue", "category": "Ollys Desk" },
+      { "command": "devdesk.skill.weekly", "title": "Weekly Review", "category": "Ollys Desk" },
+      { "command": "devdesk.skill.project", "title": "Next Project", "category": "Ollys Desk" },
+      { "command": "devdesk.skill.systems", "title": "Systems Brief", "category": "Ollys Desk" },
+      { "command": "devdesk.claude", "title": "New Claude Session", "category": "Ollys Desk", "icon": "$(sparkle)" },
+      { "command": "devdesk.claudeSideBar", "title": "Claude Code in the Right Side Bar", "category": "Ollys Desk", "icon": "$(layout-sidebar-right)" },
+      { "command": "devdesk.terminal", "title": "New Terminal in Desk Repo", "category": "Ollys Desk", "icon": "$(terminal-powershell)" },
+      { "command": "devdesk.connectM365", "title": "Connect Microsoft 365", "category": "Ollys Desk" },
+      { "command": "devdesk.openToday", "title": "Open Today's Plan", "category": "Ollys Desk" },
+      { "command": "devdesk.setOpacity", "title": "Set Window Opacity...", "category": "Ollys Desk" },
+      { "command": "devdesk.installDefaultExtensions", "title": "Install Default Extensions...", "category": "Ollys Desk" },
+      { "command": "devdesk.showLog", "title": "Show Log", "category": "Ollys Desk" },
+      { "command": "devdesk.idea.new", "title": "New Idea...", "category": "Ollys Desk", "icon": "$(add)" },
+      { "command": "devdesk.terminals.focus", "title": "Focus Terminal", "category": "Ollys Desk Terminals" },
+      { "command": "devdesk.terminals.focusIndex", "title": "Focus Terminal by Number", "category": "Ollys Desk Terminals" },
+      { "command": "devdesk.terminals.close", "title": "Close Terminal", "category": "Ollys Desk Terminals", "icon": "$(close)" },
+      { "command": "devdesk.terminals.moveToEditor", "title": "Move Terminal to Editor Area", "category": "Ollys Desk Terminals", "icon": "$(link-external)" },
+      { "command": "devdesk.terminals.moveToPanel", "title": "Move Terminal to Panel", "category": "Ollys Desk Terminals", "icon": "$(layout-panel)" },
+      { "command": "devdesk.terminals.splitRight", "title": "Split Terminal Right", "category": "Ollys Desk Terminals", "icon": "$(split-horizontal)" },
+      { "command": "devdesk.terminals.layout.single", "title": "Layout: Single", "category": "Ollys Desk Terminals" },
+      { "command": "devdesk.terminals.layout.sideBySide", "title": "Layout: Side by Side", "category": "Ollys Desk Terminals" },
+      { "command": "devdesk.terminals.layout.stacked", "title": "Layout: Stacked", "category": "Ollys Desk Terminals" },
+      { "command": "devdesk.terminals.layout.grid2x2", "title": "Layout: 2 × 2", "category": "Ollys Desk Terminals" },
+      { "command": "devdesk.terminals.layout.pick", "title": "Pick Layout...", "category": "Ollys Desk Terminals" },
+      { "command": "devdesk.terminals.workspace.save", "title": "Save Current Terminals as Workspace...", "category": "Ollys Desk Terminals", "icon": "$(save)" },
+      { "command": "devdesk.terminals.workspace.restore", "title": "Restore Saved Workspace...", "category": "Ollys Desk Terminals" },
+      { "command": "devdesk.terminals.workspace.delete", "title": "Delete Saved Workspace", "category": "Ollys Desk Terminals", "icon": "$(trash)" },
+      { "command": "devdesk.terminalMode.enter", "title": "Terminals Only...", "category": "Ollys Desk Terminals", "icon": "$(screen-full)" },
+      { "command": "devdesk.terminalMode.exit", "title": "Leave Terminals Only", "category": "Ollys Desk Terminals", "icon": "$(screen-normal)" },
+      { "command": "devdesk.terminals.claudeHere", "title": "Claude Here...", "category": "Ollys Desk Terminals" },
+      { "command": "devdesk.terminals.pwshHere", "title": "pwsh Here...", "category": "Ollys Desk Terminals" },
+      { "command": "devdesk.git.open", "title": "Open Repository in Git View", "category": "Ollys Desk Git" },
+      { "command": "devdesk.git.pwshHere", "title": "pwsh Here", "category": "Ollys Desk Git", "icon": "$(terminal-powershell)" },
+      { "command": "devdesk.git.claudeHere", "title": "Claude Here", "category": "Ollys Desk Git", "icon": "$(sparkle)" },
+      { "command": "devdesk.git.filter", "title": "Toggle Filter", "category": "Ollys Desk Git" },
+      { "command": "devdesk.git.refresh", "title": "Refresh (Local)", "category": "Ollys Desk Git", "icon": "$(refresh)" },
+      { "command": "devdesk.git.remotes.refresh", "title": "Refresh Remotes (Read-Only)", "category": "Ollys Desk Git", "icon": "$(refresh)" },
+      { "command": "devdesk.git.openUrl", "title": "Open in Web", "category": "Ollys Desk Git" },
+      { "command": "devdesk.git.fetchAll", "title": "Fetch All... (Shows the Commands First)", "category": "Ollys Desk Git", "icon": "$(cloud-download)" },
+      { "command": "devdesk.plan.open", "title": "Open Idea on the Plan Board", "category": "Ollys Desk" }
+    ],
+    "keybindings": [
+      { "command": "devdesk.terminals.focusIndex", "args": 1, "key": "ctrl+alt+1", "when": "config.devdesk.terminals.ctrlAltKeysWhileTyping || !terminalFocus && !inputFocus" },
+      { "command": "devdesk.terminals.focusIndex", "args": 2, "key": "ctrl+alt+2", "when": "config.devdesk.terminals.ctrlAltKeysWhileTyping || !terminalFocus && !inputFocus" },
+      { "command": "devdesk.terminals.focusIndex", "args": 3, "key": "ctrl+alt+3", "when": "config.devdesk.terminals.ctrlAltKeysWhileTyping || !terminalFocus && !inputFocus" },
+      { "command": "devdesk.terminals.focusIndex", "args": 4, "key": "ctrl+alt+4", "when": "config.devdesk.terminals.ctrlAltKeysWhileTyping || !terminalFocus && !inputFocus" },
+      { "command": "devdesk.terminals.focusIndex", "args": 5, "key": "ctrl+alt+5", "when": "config.devdesk.terminals.ctrlAltKeysWhileTyping || !terminalFocus && !inputFocus" },
+      { "command": "devdesk.terminals.focusIndex", "args": 6, "key": "ctrl+alt+6", "when": "config.devdesk.terminals.ctrlAltKeysWhileTyping || !terminalFocus && !inputFocus" },
+      { "command": "devdesk.terminals.focusIndex", "args": 7, "key": "ctrl+alt+7", "when": "config.devdesk.terminals.ctrlAltKeysWhileTyping || !terminalFocus && !inputFocus" },
+      { "command": "devdesk.terminals.focusIndex", "args": 8, "key": "ctrl+alt+8", "when": "config.devdesk.terminals.ctrlAltKeysWhileTyping || !terminalFocus && !inputFocus" },
+      { "command": "devdesk.terminals.focusIndex", "args": 9, "key": "ctrl+alt+9", "when": "config.devdesk.terminals.ctrlAltKeysWhileTyping || !terminalFocus && !inputFocus" },
+      { "command": "devdesk.terminals.splitRight", "key": "ctrl+alt+\\", "when": "config.devdesk.terminals.ctrlAltKeysWhileTyping || !terminalFocus && !inputFocus" },
+      { "command": "devdesk.terminals.layout.pick", "key": "ctrl+alt+l" },
+      { "command": "devdesk.terminalMode.enter", "key": "ctrl+alt+t", "when": "!devdesk.terminalMode" },
+      { "command": "devdesk.terminalMode.exit", "key": "ctrl+alt+t", "when": "devdesk.terminalMode" },
+      { "command": "devdesk.idea.new", "key": "ctrl+alt+i" }
+    ],
+    "menus": {
+      "menuBar/devdesk": [
+        { "command": "devdesk.tab.overview", "group": "1_start@1" },
+        { "command": "devdesk.tab.today", "group": "1_start@2" },
+        { "command": "devdesk.tab.list", "group": "1_start@3" },
+        { "command": "devdesk.tab.journal", "group": "1_start@4" },
+        { "command": "devdesk.tab.notes", "group": "1_start@5" },
+        { "command": "devdesk.tab.docs", "group": "1_start@6" },
+        { "command": "devdesk.showStartPage", "group": "1_start@7" },
+        { "command": "devdesk.tab.gitOverview", "group": "2_areas@1" },
+        { "command": "devdesk.tab.remote", "group": "2_areas@1b" },
+        { "command": "devdesk.tab.git", "group": "2_areas@2" },
+        { "command": "devdesk.tab.board", "group": "2_areas@3" },
+        { "command": "devdesk.tab.ideas", "group": "2_areas@4" },
+        { "command": "devdesk.tab.work", "group": "2_areas@5" },
+        { "command": "devdesk.tab.focus", "group": "3_tools@1" },
+        { "command": "devdesk.tab.services", "group": "3_tools@2" },
+        { "command": "devdesk.tab.standup", "group": "3_tools@3" },
+        { "command": "devdesk.tab.agents", "group": "3_tools@4" },
+        { "command": "devdesk.tab.web", "group": "3_tools@5" },
+        { "command": "devdesk.skill.planDay", "group": "4_skills@1" },
+        { "command": "devdesk.skill.wrapUp", "group": "4_skills@2" },
+        { "command": "devdesk.skill.prQueue", "group": "4_skills@3" },
+        { "command": "devdesk.skill.weekly", "group": "4_skills@4" },
+        { "command": "devdesk.skill.project", "group": "4_skills@5" },
+        { "command": "devdesk.skill.systems", "group": "4_skills@6" },
+        { "command": "devdesk.claudeSideBar", "group": "5_terminals@0" },
+        { "command": "devdesk.claude", "group": "5_terminals@1" },
+        { "command": "devdesk.terminal", "group": "5_terminals@2" },
+        { "command": "devdesk.terminals.layout.pick", "group": "5_terminals@3" },
+        { "command": "devdesk.terminals.workspace.restore", "group": "5_terminals@4" },
+        { "command": "devdesk.terminalMode.enter", "when": "!devdesk.terminalMode", "group": "5_terminals@5" },
+        { "command": "devdesk.terminalMode.exit", "when": "devdesk.terminalMode", "group": "5_terminals@5" },
+        { "command": "devdesk.idea.new", "group": "6_plan@1" },
+        { "command": "devdesk.connectM365", "group": "7_services@1" },
+        { "command": "devdesk.setOpacity", "group": "8_window@1" },
+        { "command": "devdesk.installDefaultExtensions", "group": "8_window@2" },
+        { "command": "devdesk.showLog", "group": "9_log@1" }
+      ],
+      "editor/title": [
+        { "command": "devdesk.terminalMode.exit", "when": "devdesk.terminalMode", "group": "navigation@99" }
+      ],
+      "view/title": [
+        { "command": "devdesk.claude", "when": "view == devdesk.terminals", "group": "navigation@1" },
+        { "command": "devdesk.terminal", "when": "view == devdesk.terminals", "group": "navigation@2" },
+        { "command": "devdesk.terminalMode.enter", "when": "view == devdesk.terminals && !devdesk.terminalMode", "group": "navigation@0" },
+        { "command": "devdesk.terminalMode.exit", "when": "view == devdesk.terminals && devdesk.terminalMode", "group": "navigation@0" },
+        { "command": "devdesk.terminals.workspace.save", "when": "view == devdesk.terminals.workspaces", "group": "navigation@1" },
+        { "command": "devdesk.git.refresh", "when": "view == devdesk.git", "group": "navigation@1" },
+        { "command": "devdesk.git.fetchAll", "when": "view == devdesk.git", "group": "navigation@2" },
+        { "command": "devdesk.git.remotes.refresh", "when": "view == devdesk.git.remotes", "group": "navigation@1" },
+        { "command": "devdesk.idea.new", "when": "view == devdesk.plan", "group": "navigation@1" }
+      ],
+      "view/item/context": [
+        { "command": "devdesk.terminals.moveToEditor", "when": "view == devdesk.terminals && viewItem == terminalInPanel", "group": "inline@1" },
+        { "command": "devdesk.terminals.moveToPanel", "when": "view == devdesk.terminals && viewItem == terminalInEditor", "group": "inline@1" },
+        { "command": "devdesk.terminals.splitRight", "when": "view == devdesk.terminals && viewItem =~ /^terminalIn/", "group": "inline@2" },
+        { "command": "devdesk.terminals.close", "when": "view == devdesk.terminals && viewItem =~ /^terminalIn/", "group": "inline@3" },
+        { "command": "devdesk.terminals.workspace.delete", "when": "view == devdesk.terminals.workspaces && viewItem == savedWorkspace", "group": "inline@1" },
+        { "command": "devdesk.git.pwshHere", "when": "view == devdesk.git && viewItem == gitRepo", "group": "inline@1" },
+        { "command": "devdesk.git.claudeHere", "when": "view == devdesk.git && viewItem == gitRepo", "group": "inline@2" }
+      ],
+      "commandPalette": [
+        { "command": "devdesk.terminals.focus", "when": "false" },
+        { "command": "devdesk.terminals.focusIndex", "when": "false" },
+        { "command": "devdesk.terminals.workspace.delete", "when": "false" },
+        { "command": "devdesk.terminalMode.enter", "when": "!devdesk.terminalMode" },
+        { "command": "devdesk.terminalMode.exit", "when": "devdesk.terminalMode" },
+        { "command": "devdesk.git.open", "when": "false" },
+        { "command": "devdesk.git.openUrl", "when": "false" },
+        { "command": "devdesk.git.pwshHere", "when": "false" },
+        { "command": "devdesk.git.claudeHere", "when": "false" },
+        { "command": "devdesk.git.filter", "when": "false" },
+        { "command": "devdesk.plan.open", "when": "false" }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        { "id": "devdesk-today", "title": "Ollys Desk · Today", "icon": "media/devdesk.svg" },
+        { "id": "devdesk-terminals", "title": "Ollys Desk · Terminals", "icon": "$(terminal)" },
+        { "id": "devdesk-git", "title": "Ollys Desk · Git", "icon": "$(git-branch)" },
+        { "id": "devdesk-plan", "title": "Ollys Desk · Plan", "icon": "$(lightbulb)" },
+        { "id": "devdesk-work", "title": "Ollys Desk · Work", "icon": "$(checklist)" },
+        { "id": "devdesk-tools", "title": "Ollys Desk · Tools", "icon": "$(tools)" }
+      ]
+    },
+    "views": {
+      "devdesk-today": [
+        { "id": "devdesk.today", "name": "Today" },
+        { "id": "devdesk.skills", "name": "Skills" }
+      ],
+      "devdesk-terminals": [
+        { "id": "devdesk.terminals", "name": "Terminals" },
+        { "id": "devdesk.terminals.layouts", "name": "Layouts" },
+        { "id": "devdesk.terminals.workspaces", "name": "Saved Workspaces" }
+      ],
+      "devdesk-git": [
+        { "id": "devdesk.git", "name": "Projects" },
+        { "id": "devdesk.git.remotes", "name": "Remotes" },
+        { "id": "devdesk.git.filters", "name": "Filters" }
+      ],
+      "devdesk-plan": [
+        { "id": "devdesk.plan", "name": "Ideas" },
+        { "id": "devdesk.plan.views", "name": "Views" }
+      ],
+      "devdesk-work": [
+        { "id": "devdesk.work", "name": "Work" }
+      ],
+      "devdesk-tools": [
+        { "id": "devdesk.tools", "name": "Tools" }
+      ]
+    },
+    "configuration": [
+      {
+        "title": "Ollys Desk",
+        "properties": {
+          "devdesk.repoRoot": {
+            "type": "string",
+            "default": "",
+            "scope": "machine",
+            "description": "Folder of the desk repo (the one holding CLAUDE.md and .claude). Leave empty to find it from the open workspace folder."
+          },
+          "devdesk.showStartPage": {
+            "type": "boolean",
+            "default": true,
+            "description": "Show the Ollys Desk Today overview at launch."
+          },
+          "devdesk.window.opacity": {
+            "type": "number",
+            "default": 0.9,
+            "minimum": 0.3,
+            "maximum": 1,
+            "scope": "application",
+            "description": "How solid the window backgrounds are, from 0.3 (most see-through, blurred) to 1 (opaque). Text stays sharp. The Today overview has a slider for it."
+          },
+          "devdesk.defaultExtensions.enabled": {
+            "type": "boolean",
+            "default": true,
+            "description": "Offer to install the default extensions on the first launch."
+          },
+          "devdesk.reposRoot": {
+            "type": "string",
+            "default": "C:\\Repos",
+            "scope": "machine",
+            "description": "Folder that holds your git repositories. The Git repository page lists the repositories one or two levels below it."
+          },
+          "devdesk.git.extraRepos": {
+            "type": "array",
+            "default": [],
+            "scope": "machine",
+            "items": { "type": "string" },
+            "description": "Extra repository folders for the Git overview, on top of the ones listed under \"Local repos\" in context/sources.md."
+          },
+          "devdesk.claude.sideBarAtLaunch": {
+            "type": "boolean",
+            "default": true,
+            "description": "Open Claude Code in the right side bar at launch. Needs the Claude Code extension; Ollys Desk offers to install it once when it is missing."
+          },
+          "devdesk.agents.transcriptsFolder": {
+            "type": "string",
+            "default": "",
+            "scope": "machine",
+            "description": "Folder with Claude Code transcripts for the Agents page. Leave empty for the default, .claude/projects in your home folder."
+          },
+          "devdesk.terminals.ctrlAltKeysWhileTyping": {
+            "type": "boolean",
+            "default": false,
+            "description": "Let Ctrl+Alt+1..9 (focus terminal N) and Ctrl+Alt+\\ (split right) also work while a terminal or text field has focus. Leave this off on keyboard layouts where AltGr plus a digit types a character (for example @ $ { [ ] } on Nordic layouts), because AltGr is Ctrl+Alt on Windows."
+          },
+          "devdesk.services": {
+            "type": "array",
+            "default": [],
+            "scope": "machine",
+            "description": "Local services on the Services and Ports page.",
+            "items": {
+              "type": "object",
+              "required": ["name", "port"],
+              "properties": {
+                "name": { "type": "string" },
+                "cwd": { "type": "string", "description": "Folder the start command runs in." },
+                "start": { "type": "string", "description": "PowerShell command that starts the service." },
+                "port": { "type": "integer" },
+                "healthUrl": { "type": "string", "description": "Optional URL that answers when the service is healthy." }
+              }
+            }
+          },
+          "devdesk.bookmarks": {
+            "type": "array",
+            "default": [],
+            "scope": "application",
+            "description": "Bookmarks on the Web page.",
+            "items": {
+              "type": "object",
+              "required": ["url"],
+              "properties": {
+                "title": { "type": "string" },
+                "url": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "configurationDefaults": {
+      "workbench.startupEditor": "none"
+    }
+  },
+  "scripts": {
+    "compile": "gulp compile-extension:devdesk",
+    "watch": "gulp watch-extension:devdesk"
+  }
+}
